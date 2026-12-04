@@ -1,4 +1,4 @@
-/* SAS Basketball v0.5.3 | Two-way coaching conversations, reflection/assignment responses and basketball-specific coach recovery. */
+/* SAS Basketball v0.5.3.1 | Egress hotfix based on v0.5.3: Two-way coaching conversations, reflection/assignment responses and basketball-specific coach recovery. */
 (() => {
   'use strict';
   const ROOT = document.getElementById('app');
@@ -255,7 +255,7 @@
       supabase=mod.createClient(config.supabaseUrl,config.supabasePublishableKey,{db:{schema:'sas_basketball'}});
       const {data:{session},error}=await supabase.auth.getSession(); if(error)throw error;
       if(session)await loadUser(session.user.id); else{state.loading=false;render()}
-      supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){state.profile=null;state.role=null;state.authScreen='entry';state.loading=false;render()}});
+      supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){v045PreviewUrlCache.clear();state.profile=null;state.role=null;state.authScreen='entry';state.loading=false;render()}});
     }catch(error){state.loading=false;state.loadError=error.message||String(error);render()}
   }
   async function loadUser(uid){
@@ -595,22 +595,38 @@
     else row.player_id=ownerId;
     await saveRow(table,row);
   }
+  // Keep preview URLs stable across UI renders. Previously a new signed URL was
+  // created on every render AND every minute, forcing repeated downloads of
+  // unchanged images and unnecessarily consuming Supabase Storage egress.
+  const v045PreviewUrlCache=new Map();
+  async function cachedV045PreviewUrl(bucket,path){
+    const key=bucket+'/'+path, now=Date.now();
+    const existing=v045PreviewUrlCache.get(key);
+    if(existing?.url && existing.expiresAt>now)return existing.url;
+    if(existing?.pending)return existing.pending;
+    const pending=(async()=>{
+      const {data,error}=await supabase.storage.from(bucket).createSignedUrl(path,240);
+      if(error||!data?.signedUrl)throw error||Error('Could not create image preview link');
+      // Refresh before expiry, but only when a user actually opens a view.
+      v045PreviewUrlCache.set(key,{url:data.signedUrl,expiresAt:Date.now()+180000});
+      return data.signedUrl;
+    })();
+    v045PreviewUrlCache.set(key,{pending});
+    try{return await pending}catch(error){v045PreviewUrlCache.delete(key);throw error}
+  }
   async function loadV045Previews(){
     if(!LIVE || !supabase)return;
     const nodes=[...ROOT.querySelectorAll('img[data-v045-media]')];
-    const cache=new Map();
     await Promise.all(nodes.map(async node=>{
       const type=node.dataset.v045Bucket,table=type==='game'?'game_media':'assignment_media',bucket=type==='game'?GAME_MEDIA_BUCKET:ASSIGNMENT_MEDIA_BUCKET;
       const m=records(table).find(x=>x.id===node.dataset.v045Media);if(!m?.storage_path)return;
-      let signed=cache.get(bucket+'/'+m.storage_path);
-      if(!signed){const {data,error}=await supabase.storage.from(bucket).createSignedUrl(m.storage_path,240);
-        if(error||!data?.signedUrl){if(node.isConnected){const st=node.parentElement?.querySelector('.v045-image-status');if(st)st.textContent='Preview unavailable. Open the file or contact a coach.'}return;}
-        signed=data.signedUrl;cache.set(bucket+'/'+m.storage_path,signed);
-      }
+      let signed;
+      try{signed=await cachedV045PreviewUrl(bucket,m.storage_path)}
+      catch(error){if(node.isConnected){const st=node.parentElement?.querySelector('.v045-image-status');if(st)st.textContent='Preview unavailable. Open the file or contact a coach.'}return}
       if(!node.isConnected)return;
       node.onload=()=>{if(!node.isConnected)return;node.hidden=false;const st=node.parentElement?.querySelector('.v045-image-status');if(st)st.hidden=true};
       node.onerror=()=>{node.hidden=true;const st=node.parentElement?.querySelector('.v045-image-status');if(st){st.hidden=false;st.textContent='Image unavailable';}};
-      node.src=signed;
+      if(node.src!==signed)node.src=signed;
     }));
   }
   function v045Modal(type,obj){let heading='',body='',footer='';
@@ -1142,7 +1158,7 @@
     if(action==='enter'){state.desiredRole=el.dataset.role;if(LIVE){state.authScreen='login';render()}else demoEnter(el.dataset.role);return}
     if(action==='backEntry'){state.authScreen='entry';state.loadError='';render();return}
     if(action==='changePassword'&&isStaff()){openModal('changePassword');return}
-    if(action==='signOut'){if(LIVE&&supabase)await supabase.auth.signOut();state.role=null;state.profile=null;state.page='dashboard';state.authScreen='entry';render();return}
+    if(action==='signOut'){if(LIVE&&supabase)await supabase.auth.signOut();v045PreviewUrlCache.clear();state.role=null;state.profile=null;state.page='dashboard';state.authScreen='entry';render();return}
     if(action==='resetDemo'){if(!LIVE){try{localStorage.removeItem(DEMO_KEY)}catch{}state.data=demoSeed();render();notice('Sample data reset')}return}
     if(action==='teamSwitch'&&isStaff()){state.teamView=el.dataset.team;go('dashboard');return}
     if(action==='newChallenge'&&isCoach()){openModal('newChallenge');return}
@@ -1882,6 +1898,6 @@
     if(type==='goal'&&!isCoach()){await perform(async()=>{await saveRow('goals',{player_id:userId(),title:f.title,target:f.target,status:'Not started',created_at:new Date().toISOString()});state.modal=null},'Goal added');return}
     if(type==='reflection'&&!isCoach()){await perform(async()=>{await saveRow('reflections',{player_id:userId(),prompt:f.prompt,response:f.response,created_at:new Date().toISOString()});state.modal=null},'Reflection saved');return}
   });
-  setInterval(()=>{if(!state.role)return;for(const target of ROOT.querySelectorAll('[data-next-game]')){const next=teamGames().filter(g=>g.status==='scheduled'&&gameTimeMillis(g)>=Date.now()-3600000).sort((a,b)=>gameTimeMillis(a)-gameTimeMillis(b))[0];target.innerHTML=gameCountdown(next)}if(LIVE)void loadV045Previews()},60000);
+  setInterval(()=>{if(!state.role)return;for(const target of ROOT.querySelectorAll('[data-next-game]')){const next=teamGames().filter(g=>g.status==='scheduled'&&gameTimeMillis(g)>=Date.now()-3600000).sort((a,b)=>gameTimeMillis(a)-gameTimeMillis(b))[0];target.innerHTML=gameCountdown(next)}},60000);
   initialize();
 })();
