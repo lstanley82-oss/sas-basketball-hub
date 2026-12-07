@@ -1,4 +1,4 @@
-/* SAS Basketball v0.5.3.1 | Egress hotfix based on v0.5.3: Two-way coaching conversations, reflection/assignment responses and basketball-specific coach recovery. */
+/* SAS Basketball v0.5.4 | Holiday Challenge + v0.5.3.1 media hotfix: Two-way coaching conversations, reflection/assignment responses and basketball-specific coach recovery. */
 (() => {
   'use strict';
   const ROOT = document.getElementById('app');
@@ -82,10 +82,10 @@
       goals:[{id:'goal-one',player_id:'player-one',title:'Finish stronger through contact',target:'Use a two-foot finish when appropriate in traffic.',status:'In progress',created_at:new Date().toISOString()}],
       reflections:[{id:'reflection-one',player_id:'player-one',prompt:'What did you recognize faster this week?',response:'I recognized when to get wide in transition.',created_at:new Date().toISOString()}],
       challenges:[{id:'challenge-demo',name:'100 Layups Challenge',description:'Team finishing benchmark in 10 minutes',team_scope:'varsity',participant_type:'team',recurrence:'every_practice',assignment_mode:'all',metric_unit:'makes',target_value:100,time_limit_minutes:10,active:true,published:true}],
-      practice_challenges:[],challenge_assignees:[],challenge_results:[],coaching_notes:[],resources:[],resource_reviews:[],training_plans:[{id:'plan-demo-one',player_id:'player-one',title:'Free Throw Routine',category:'Shooting',description:'Five sets of ten free throws. Track makes and attempts.',metric_unit:'makes',target_value:40,direction:'higher',metric_type:'makes_attempts',weekly_commitment:3,start_date:dayOffset(-21),team_share_level:'details',created_at:new Date().toISOString(),archived:false}],training_sessions:[{id:'session-demo-one',plan_id:'plan-demo-one',player_id:'player-one',session_date:dayOffset(-7),result_value:34,makes:34,attempts:50,sets_completed:5,reps_completed:10,duration_minutes:12,completion_status:'completed',team_share_level:'details',notes:'Kept routine consistent.',created_at:new Date().toISOString()},{id:'session-demo-two',plan_id:'plan-demo-one',player_id:'player-one',session_date:dayOffset(-3),result_value:38,makes:38,attempts:50,sets_completed:5,reps_completed:10,duration_minutes:11,completion_status:'completed',team_share_level:'progress',notes:'',created_at:new Date().toISOString()}],training_evidence:[],feedback_requests:[],feedback_messages:[],coaching_acknowledgments:[],coaching_thread_reads:[],free_throw_sessions:[{id:'ft-session-demo-one',practice_id:'practice-two',team_scope:'varsity',status:'completed',activated_by:'coach-demo',activated_at:new Date().toISOString(),created_at:new Date().toISOString()},{id:'ft-session-demo-two',practice_id:'practice-one',team_scope:'varsity',status:'pending',created_at:new Date().toISOString()}],free_throw_groups:[{id:'ft-group-demo-one',session_id:'ft-session-demo-one',basket_number:1,competition_type:'player_vs_player',group_name:'Basket 1',recorded_by:'player-one',is_finalized:false,created_at:new Date().toISOString()}],free_throw_results:[{id:'ft-result-demo-one',session_id:'ft-session-demo-one',group_id:'ft-group-demo-one',participant_id:'player-one',participant_role:'player',makes:8,attempts:null,created_at:new Date().toISOString()},{id:'ft-result-demo-two',session_id:'ft-session-demo-one',group_id:'ft-group-demo-one',participant_id:'player-three',participant_role:'player',makes:7,attempts:null,created_at:new Date().toISOString()}],games:[],game_player_stats:[],technique_clips:[],drill_attachments:[],game_media:[],assignment_media:[],tournaments:[]
+      practice_challenges:[],challenge_assignees:[],challenge_results:[],coaching_notes:[],resources:[],resource_reviews:[],training_plans:[{id:'plan-demo-one',player_id:'player-one',title:'Free Throw Routine',category:'Shooting',description:'Five sets of ten free throws. Track makes and attempts.',metric_unit:'makes',target_value:40,direction:'higher',metric_type:'makes_attempts',weekly_commitment:3,start_date:dayOffset(-21),team_share_level:'details',created_at:new Date().toISOString(),archived:false}],training_sessions:[{id:'session-demo-one',plan_id:'plan-demo-one',player_id:'player-one',session_date:dayOffset(-7),result_value:34,makes:34,attempts:50,sets_completed:5,reps_completed:10,duration_minutes:12,completion_status:'completed',team_share_level:'details',notes:'Kept routine consistent.',created_at:new Date().toISOString()},{id:'session-demo-two',plan_id:'plan-demo-one',player_id:'player-one',session_date:dayOffset(-3),result_value:38,makes:38,attempts:50,sets_completed:5,reps_completed:10,duration_minutes:11,completion_status:'completed',team_share_level:'progress',notes:'',created_at:new Date().toISOString()}],training_evidence:[],feedback_requests:[],feedback_messages:[],coaching_acknowledgments:[],coaching_thread_reads:[],free_throw_sessions:[{id:'ft-session-demo-one',practice_id:'practice-two',team_scope:'varsity',status:'completed',activated_by:'coach-demo',activated_at:new Date().toISOString(),created_at:new Date().toISOString()},{id:'ft-session-demo-two',practice_id:'practice-one',team_scope:'varsity',status:'pending',created_at:new Date().toISOString()}],free_throw_groups:[{id:'ft-group-demo-one',session_id:'ft-session-demo-one',basket_number:1,competition_type:'player_vs_player',group_name:'Basket 1',recorded_by:'player-one',is_finalized:false,created_at:new Date().toISOString()}],free_throw_results:[{id:'ft-result-demo-one',session_id:'ft-session-demo-one',group_id:'ft-group-demo-one',participant_id:'player-one',participant_role:'player',makes:8,attempts:null,created_at:new Date().toISOString()},{id:'ft-result-demo-two',session_id:'ft-session-demo-one',group_id:'ft-group-demo-one',participant_id:'player-three',participant_role:'player',makes:7,attempts:null,created_at:new Date().toISOString()}],games:[],game_player_stats:[],technique_clips:[],holiday_challenges:[],holiday_entries:[],drill_attachments:[],game_media:[],assignment_media:[],tournaments:[]
     };
   };
-  function loadDemo(){const seed=demoSeed();try{const d=JSON.parse(localStorage.getItem(DEMO_KEY)||'null');if(!d||!d.practices||!d.drills)return seed;const profiles=new Map((seed.profiles||[]).map(p=>[p.id,p]));for(const p of (d.profiles||[]))profiles.set(p.id,{...profiles.get(p.id),...p});const merged={...seed,...d,profiles:[...profiles.values()]};for(const key of ['coaching_acknowledgments','coaching_thread_reads','training_plans','training_sessions','training_evidence','free_throw_sessions','free_throw_groups','free_throw_results','technique_clips'])if(!Array.isArray(d[key]))merged[key]=seed[key]||[];return merged}catch{return seed}}
+  function loadDemo(){const seed=demoSeed();try{const d=JSON.parse(localStorage.getItem(DEMO_KEY)||'null');if(!d||!d.practices||!d.drills)return seed;const profiles=new Map((seed.profiles||[]).map(p=>[p.id,p]));for(const p of (d.profiles||[]))profiles.set(p.id,{...profiles.get(p.id),...p});const merged={...seed,...d,profiles:[...profiles.values()]};for(const key of ['coaching_acknowledgments','coaching_thread_reads','training_plans','training_sessions','training_evidence','free_throw_sessions','free_throw_groups','free_throw_results','technique_clips','holiday_challenges','holiday_entries'])if(!Array.isArray(d[key]))merged[key]=seed[key]||[];return merged}catch{return seed}}
   function persistDemo(){if(!LIVE){try{localStorage.setItem(DEMO_KEY,JSON.stringify(state.data))}catch{/* Some sandbox/private browser contexts prohibit storage; this session remains usable. */}}}
   async function coachAdminRequest(body){
     const {data:{session}}=await supabase.auth.getSession();if(!session)throw Error('Your coaching session has expired.');
@@ -266,7 +266,7 @@
   }
   async function refreshLive(){
     try{
-      const tables=['profiles','practices','practice_notes','practice_team_feedback','practice_player_feedback','drills','assignments','assignment_responses','goals','reflections','challenges','challenge_results','practice_challenges','challenge_assignees','coaching_notes','resources','drill_attachments','resource_reviews','training_plans','training_sessions','training_evidence','feedback_requests','feedback_messages','coaching_acknowledgments','coaching_thread_reads','technique_clips','free_throw_sessions','free_throw_groups','free_throw_results','games','game_player_stats','game_media','assignment_media','tournaments'];
+      const tables=['profiles','practices','practice_notes','practice_team_feedback','practice_player_feedback','drills','assignments','assignment_responses','goals','reflections','challenges','challenge_results','practice_challenges','challenge_assignees','coaching_notes','resources','drill_attachments','resource_reviews','training_plans','training_sessions','training_evidence','feedback_requests','feedback_messages','coaching_acknowledgments','coaching_thread_reads','technique_clips','free_throw_sessions','free_throw_groups','free_throw_results','games','game_player_stats','game_media','assignment_media','tournaments','holiday_challenges','holiday_entries'];
       const loaded=await Promise.all(tables.map(table=>supabase.from(table).select('*')));
       loaded.forEach((r,i)=>{if(r.error)throw Error(tables[i]+': '+r.error.message)});
       state.data=Object.fromEntries(tables.map((t,i)=>[t,loaded[i].data||[]]));
@@ -294,6 +294,14 @@
           if(publishedError)throw Error('published team box scores: '+publishedError.message);
           state.data.game_player_stats=publishedStats||[];
           state.data.profiles=rosterRes.data||[];
+        }
+      }
+      state.data.holiday_scoreboards={};
+      if(state.role!=='observer'){
+        const boards=await Promise.all(records('holiday_challenges').map(c=>supabase.rpc('get_holiday_scoreboard',{p_challenge_id:c.id})));
+        for(let i=0;i<boards.length;i++){
+          if(boards[i].error)throw Error('holiday scoreboard: '+boards[i].error.message);
+          state.data.holiday_scoreboards[records('holiday_challenges')[i].id]=boards[i].data;
         }
       }
       state.loading=false;render();
@@ -473,17 +481,146 @@
   function legacyResourcesPage(){return `<div class="stack">${title('Skill Resources','Coach-approved drills and team concepts.')}<div class="notices">Team resources and deliberately published drills appear here. Private coaching notes remain in the Coaches’ Hub.</div><div class="grid3">${teamFilter(records('resources')).filter(r=>r.published&&!r.staff_only).map(readableResource).join('')}${visibleDrills().map(d=>`<div class="card drill-card"><div><span class="tagline">${esc(d.competency)}</span><h3 style="margin:12px 0">${esc(d.name)}</h3><p>${esc(d.description)}</p></div><button class="btn ghost slim" data-action="drillDetails" data-id="${attr(d.id)}">Study the drill →</button></div>`).join('')||`<div class="empty">No coach-approved resources available yet.</div>`}</div></div>`}
   function readableResource(r){return `<div class="card drill-card"><div><span class="tagline">${esc(teamName(r.team_scope))} · ${r.resource_type==='file'?'FILE':'LINK'}${r.staff_only?' · COACHES':''}</span><h3 style="margin:12px 0">${esc(r.title)}</h3><p>${esc(r.description)}</p>${!r.published?'<span class="pill">Draft</span>':''}</div><div class="row wrap"><button class="btn ghost slim" data-action="openResource" data-id="${attr(r.id)}">Open →</button>${isCoach()?`<button class="btn lightbtn slim" data-action="deleteResource" data-id="${attr(r.id)}">Remove</button>`:''}</div></div>`}
   function legacyResourceLibrary(){const arr=teamFilter(records('resources'));return `<div class="stack">${title('Resource Library','Team manuals, handbooks, videos, links, and shared teaching files.',isCoach()?`<button class="btn redbtn" data-action="newResource">+ Add resource</button>`:'')}<div class="notices">Upload PDFs, team handbooks, Word documents, PowerPoints, or images (up to 20 MB per file). Link to longer videos instead. Choose JV, Varsity, or Both, and publish when ready.</div><div class="grid3">${arr.map(readableResource).join('')||'<div class="empty">No team resources uploaded yet.</div>'}</div></div>`}
-  function coachDevelopment(){const ft=freeThrowSessionsForTeam();return `<div class="stack">${v044CoachDevelopment()}${recognitionBoardPanel(true)}<div class="card"><div class="row between wrap"><div><div class="section-heading">Free Throw Competition History</div><p class="subtle">Review player groups, coach matchups, and corrections across practices.</p></div><button class="btn ghost slim" data-action="go" data-page="freeThrows">Open full history →</button></div>${ft.slice(0,3).map(s=>freeThrowSessionCard(s,true)).join('')||'<div class="empty">No Free Throw sessions recorded yet.</div>'}</div>${legacyCoachDevelopment()}</div>`}
-  function goalsPage(){return `<div class="stack">${v044PlayerPlans()}${legacyGoalsPage()}</div>`}
+  function coachDevelopment(){const ft=freeThrowSessionsForTeam();return `<div class="stack">${holidayCoachDevelopmentPanel()}${v044CoachDevelopment()}${recognitionBoardPanel(true)}<div class="card"><div class="row between wrap"><div><div class="section-heading">Free Throw Competition History</div><p class="subtle">Review player groups, coach matchups, and corrections across practices.</p></div><button class="btn ghost slim" data-action="go" data-page="freeThrows">Open full history →</button></div>${ft.slice(0,3).map(s=>freeThrowSessionCard(s,true)).join('')||'<div class="empty">No Free Throw sessions recorded yet.</div>'}</div>${legacyCoachDevelopment()}</div>`}
+  function goalsPage(){return `<div class="stack">${holidayDevelopmentPanel()}${v044PlayerPlans()}${legacyGoalsPage()}</div>`}
   function resourcesPage(){return v044Resources()}
   function resourceLibrary(){return v044Resources()}
-  function challengesPage(){const items=teamFilter(records('challenges')).filter(c=>(isStaff()||c.published)&& (isStaff()||challengeAllowsPlayer(c)));return `<div class="stack">${title('Challenges','Recurring team benchmarks and individual skill targets.',isCoach()?`<button class="btn redbtn" data-action="newChallenge">+ New challenge</button>`:'')}<div class="notices"><b>Shared development:</b> Team results, coaching observations, and next-practice emphasis are visible to players after the associated practice and challenge are published. Private evaluations remain in the Coaching Notebook.</div><div class="grid2">${items.map(c=>{const team=isTeamChallenge(c);const attempts=team?practiceChallengeResults(c).filter(r=>r.status==='completed'):records('challenge_results').filter(a=>a.challenge_id===c.id);const myAttempts=attempts.filter(a=>a.player_id===userId());return `<div class="card"><div class="row between"><span class="eyebrow">${esc(teamName(c.team_scope))} · ${team?'TEAM':'INDIVIDUAL'}</span>${pill(c.active?'Active':'Archived')}</div><h3 style="margin:12px 0">${esc(c.name)}</h3><p class="subtle">${esc(c.description)}</p><p class="subtle">${team?(c.recurrence==='every_practice'?'Automatically included every practice':'Coach selects practice when logging'):(c.assignment_mode==='selected'?'Assigned players':'All players on selected team')}</p><div class="divider"></div><p><strong>Target: ${numberFormat(c.target_value)} ${esc(c.metric_unit)}</strong>${c.time_limit_minutes?` · ${esc(c.time_limit_minutes)} min`:''}</p><p class="subtle">${team?benchmarkSummary(c):`${isStaff()?attempts.length:myAttempts.length} personal results recorded`}</p><div class="row wrap" style="margin-top:13px">${isCoach()?`<button class="btn ghost slim" data-action="editChallenge" data-id="${attr(c.id)}">Edit challenge</button>`:''}${team?`${isCoach()?`<button class="btn redbtn slim" data-action="recordTeamChallenge" data-id="${attr(c.id)}">Log / edit result</button>`:''}<button class="btn ghost slim" data-action="challengeResults" data-id="${attr(c.id)}">View progress</button>`:(!isStaff()||isCoach())?`<button class="btn redbtn slim" data-action="recordChallenge" data-id="${attr(c.id)}">Record attempt</button><button class="btn ghost slim" data-action="challengeResults" data-id="${attr(c.id)}">View progress</button>`:''}</div>${team?challengeTrend(c):''}</div>`}).join('')||'<div class="empty">No challenges available for this team.</div>'}</div></div>`}
+  // v0.5.4: one four-week Holiday Challenge per team and one accumulating
+  // bingo-inspired board per player. Approval never changes development logs.
+  const HOLIDAY_CATEGORIES=[
+    {key:'skill',label:'Basketball Skills',points:10,max:5},
+    {key:'fitness',label:'Strength & Fitness',points:8,max:4},
+    {key:'film',label:'Film Study & Basketball IQ',points:8,max:6},
+    {key:'recovery',label:'Recovery & Mobility',points:5,max:5},
+    {key:'reflection',label:'Reflection & Goals',points:5,max:1}
+  ];
+  const holidayCategory=key=>HOLIDAY_CATEGORIES.find(c=>c.key===key);
+  const holidayEntries=c=>records('holiday_entries').filter(e=>e.challenge_id===c.id);
+  const holidayDate=(start,offset)=>{const d=new Date(start+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10)};
+  const holidayEnd=c=>holidayDate(c.start_date,27);
+  function holidayWeek(c){
+    const ms=Date.parse(today()+'T12:00:00Z')-Date.parse(c.start_date+'T12:00:00Z');
+    return Math.max(1,Math.min(4,Math.floor(ms/604800000)+1));
+  }
+  function holidayVisible(){
+    return records('holiday_challenges').filter(c=>isCoach()?(state.teamView==='both'||c.team_scope===state.teamView):(state.role==='player'&&c.team_scope===state.profile?.team_id&&c.published)).sort((a,b)=>String(b.start_date).localeCompare(String(a.start_date)));
+  }
+  function holidayDemoBoard(c){
+    const all=holidayEntries(c).filter(e=>e.status==='approved');
+    const points={};const weekly={};
+    for(const e of all){
+      if(!weekly[e.player_id])weekly[e.player_id]={};
+      if(!weekly[e.player_id][e.week_no])weekly[e.player_id][e.week_no]={sum:0,days:new Set(),cats:new Set()};
+      const row=weekly[e.player_id][e.week_no];row.sum+=Number(e.points_awarded||0);row.days.add(e.activity_date);row.cats.add(e.category);
+    }
+    for(const [pid,weeks] of Object.entries(weekly))points[pid]=Object.values(weeks).reduce((sum,r)=>sum+r.sum+(r.days.size>=3&&r.cats.size>=2?8:0),0);
+    const totals=[1,2,3,4].map(w=>Object.values(weekly).reduce((sum,weeks)=>{const r=weeks[w];return sum+(r?r.sum+(r.days.size>=3&&r.cats.size>=2?8:0):0)},0));
+    const leaderboard=records('profiles').filter(p=>p.role==='player'&&p.team_id===c.team_scope&&(isCoach()||p.share_aggregate_stats||p.id===userId())).map(p=>({player_id:p.id,player_name:p.display_name||p.roster_name||'Player',points:points[p.id]||0,is_me:p.id===userId()})).sort((a,b)=>b.points-a.points||a.player_name.localeCompare(b.player_name));
+    return {week_totals:totals,team_total:totals.reduce((n,x)=>n+x,0),leaderboard,my_points:points[userId()]||0};
+  }
+  function holidayScore(c){return LIVE?records('holiday_challenges')&&state.data?.holiday_scoreboards?.[c.id]||{week_totals:[0,0,0,0],team_total:0,leaderboard:[],my_points:0}:holidayDemoBoard(c)}
+  function holidayProgress(value,target){const pct=target>0?Math.min(100,Math.round(value/target*100)):0;return `<div class="holiday-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${target}" aria-valuenow="${value}"><div style="width:${pct}%"></div></div>`}
+  function holidayBingo(c){
+    const approved=holidayEntries(c).filter(e=>e.player_id===userId()&&e.status==='approved');
+    const count=key=>approved.filter(e=>e.category===key).length;
+    const weekStats=[1,2,3,4].map(w=>approved.filter(e=>e.week_no===w));
+    const streakWeeks=weekStats.filter(rows=>new Set(rows.map(x=>x.activity_date)).size>=3&&new Set(rows.map(x=>x.category)).size>=2).length;
+    const variety=new Set(approved.map(e=>e.category)).size;
+    const tiles=[
+      ['Skills Started',count('skill')>=1,`${Math.min(count('skill'),1)}/1`],
+      ['Fitness Session',count('fitness')>=1,`${Math.min(count('fitness'),1)}/1`],
+      ['Study the Game',count('film')>=1,`${Math.min(count('film'),1)}/1`],
+      ['Recovery Work',count('recovery')>=1,`${Math.min(count('recovery'),1)}/1`],
+      ['Reflect & Plan',count('reflection')>=1,`${Math.min(count('reflection'),1)}/1`],
+      ['Skills x3',count('skill')>=3,`${Math.min(count('skill'),3)}/3`],
+      ['Film Study x3',count('film')>=3,`${Math.min(count('film'),3)}/3`],
+      ['Consistent Week',streakWeeks>=1,`${Math.min(streakWeeks,1)}/1`],
+      ['Four Categories',variety>=4,`${Math.min(variety,4)}/4`]
+    ];
+    const completed=tiles.filter(t=>t[1]).length;
+    const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    const bingos=lines.filter(line=>line.every(i=>tiles[i][1])).length;
+    return `<div class="card"><div class="row between wrap"><div><div class="section-heading">My four-week challenge board</div><p class="subtle">One board for the entire holiday. Squares fill only after coach approval.</p></div><span class="pill">${completed}/9 squares · ${bingos} bingo${bingos===1?'':'s'}</span></div><div class="holiday-bingo">${tiles.map(([label,done,progress])=>`<div class="holiday-tile ${done?'holiday-done':''}" aria-label="${attr(label)} ${done?'complete':'not complete'}"><span class="holiday-tile-check">${done?'✓':'○'}</span><strong>${esc(label)}</strong><small>${esc(progress)}</small></div>`).join('')}</div><p class="subtle">Bingo is recognition only. It adds no extra points. Your activities, not assigned missions, fill these squares.</p></div>`;
+  }
+  function holidayPlayerEntries(c){
+    const mineEntries=holidayEntries(c).filter(e=>e.player_id===userId()).sort((a,b)=>String(b.activity_date).localeCompare(String(a.activity_date)));
+    return `<div class="card"><div class="row between wrap"><div class="section-heading">My submissions</div><span class="pill">${mineEntries.filter(e=>e.status==='pending').length} pending coach review</span></div>${mineEntries.length?mineEntries.map(e=>`<div class="note-row"><div class="row between wrap"><strong>${esc(e.title)}</strong>${pill(e.status)}</div><p class="subtle">${esc(holidayCategory(e.category)?.label||e.category)} · ${esc(shortDate(e.activity_date))} · Week ${e.week_no} · ${e.status==='approved'?`+${e.points_awarded} points`:`${holidayCategory(e.category)?.points||0} potential points`}</p><p>${esc(e.description)}</p>${e.coach_note?`<p class="subtle"><strong>Coach feedback:</strong> ${esc(e.coach_note)}</p>`:''}${e.evidence_url&&safeHttpUrl(e.evidence_url)?`<a href="${attr(safeHttpUrl(e.evidence_url))}" target="_blank" rel="noopener noreferrer">Open evidence ↗</a>`:''}${e.development_kind==='session'?records('training_evidence').filter(x=>x.session_id===e.development_id).map(x=>`<button class="btn ghost slim" data-action="openEvidence" data-id="${attr(x.id)}">View uploaded evidence</button>`).join(''):''}${e.status==='revision'?`<button class="btn redbtn slim" data-action="holidayRevise" data-id="${attr(e.id)}">Edit and resubmit</button>`:''}</div>`).join(''):'<div class="empty">No entries yet. Choose an activity that helps you develop, then log it here.</div>'}</div>`;
+  }
+  function holidayReviewQueue(c){
+    const pending=holidayEntries(c).filter(e=>e.status==='pending').sort((a,b)=>String(a.submitted_at).localeCompare(String(b.submitted_at)));
+    return `<div class="card"><div class="row between wrap"><div class="section-heading">Coach approval queue</div><span class="pill">${pending.length} awaiting review</span></div><p class="subtle">Review each entry before competition points count. Players' Development records are already saved, regardless of your decision.</p>${pending.length?pending.map(e=>`<div class="note-row"><div class="row between wrap"><strong>${esc(playerName(e.player_id))} · ${esc(e.title)}</strong><span class="pill">+${holidayCategory(e.category)?.points||0} potential</span></div><p class="subtle">${esc(holidayCategory(e.category)?.label)} · ${esc(shortDate(e.activity_date))} · Week ${e.week_no}</p><p style="white-space:pre-wrap">${esc(e.description)}</p>${e.evidence_url&&safeHttpUrl(e.evidence_url)?`<a href="${attr(safeHttpUrl(e.evidence_url))}" rel="noopener noreferrer" target="_blank">View evidence ↗</a>`:''}${e.development_kind==='session'?records('training_evidence').filter(x=>x.session_id===e.development_id).map(x=>`<button class="btn ghost slim" data-action="openEvidence" data-id="${attr(x.id)}">View attachment</button>`).join(''):''}<div style="margin-top:10px"><button class="btn redbtn slim" data-action="holidayReview" data-id="${attr(e.id)}">Review submission</button></div></div>`).join(''):'<div class="empty">No entries awaiting approval.</div>'}${holidayEntries(c).filter(e=>e.status!=='pending').length?`<div class="divider"></div><div class="section-heading">Recently reviewed</div>${holidayEntries(c).filter(e=>e.status!=='pending').sort((a,b)=>String(b.reviewed_at||b.updated_at).localeCompare(String(a.reviewed_at||a.updated_at))).slice(0,8).map(e=>`<div class="note-row"><div class="row between wrap"><strong>${esc(playerName(e.player_id))} · ${esc(e.title)}</strong>${pill(e.status)}</div><p class="subtle">Week ${e.week_no} · ${e.points_awarded} approved points</p>${e.coach_note?`<p>${esc(e.coach_note)}</p>`:''}<button class="btn ghost slim" data-action="holidayReview" data-id="${attr(e.id)}">Review / correct</button></div>`).join('')}`:''}</div>`;
+  }
+  function holidayLeaderboard(c,score){
+    const rows=(score?.leaderboard||[]).slice(0,12);
+    return `<div class="card"><div class="section-heading">${esc(teamName(c.team_scope))} individual standings</div><p class="subtle">Approved points only. Players control whether their names appear to teammates. All approved points count toward the shared goal.</p>${rows.length?rows.map((r,i)=>`<div class="holiday-rank"><span>${i+1}</span><strong>${esc(r.player_name)}${r.is_me?' (you)':''}</strong><b>${fmt(r.points)} pts</b></div>`).join(''):'<div class="empty">No public scores yet. Player names appear only when aggregate sharing is enabled.</div>'}${!isCoach()?`<p class="subtle">My approved points: ${fmt(score?.my_points||0)}. Change leaderboard visibility in Account.</p>`:''}</div>`;
+  }
+  function holidayGoals(c,score){
+    const goals=c.weekly_targets||[0,0,0,0],totals=score?.week_totals||[0,0,0,0],sum=goals.reduce((a,b)=>a+Number(b||0),0);
+    return `<div class="card"><div class="row between wrap"><div><div class="section-heading">${esc(teamName(c.team_scope))} team goals</div><p class="subtle">Four weekly targets and one cumulative goal. Each approved point counts once.</p></div><strong>${fmt(score?.team_total||0)} / ${fmt(sum)} pts</strong></div>${holidayProgress(score?.team_total||0,sum)}<div class="holiday-weeks">${[0,1,2,3].map(i=>`<div><div class="row between"><b>Week ${i+1}</b><small>${fmt(totals[i]||0)} / ${fmt(goals[i]||0)}</small></div>${holidayProgress(totals[i]||0,goals[i]||0)}</div>`).join('')}</div></div>`;
+  }
+  function holidayChallengePanel(){
+    if(state.role==='observer')return '';
+    const items=holidayVisible();const teams=isCoach()?(state.teamView==='both'?['varsity','jv']:[state.teamView]):[state.profile?.team_id];
+    const missing=teams.filter(t=>!items.some(c=>c.team_scope===t));
+    return `<section class="holiday-section"><div class="holiday-heading"><div><div class="eyebrow">FOUR WEEKS · ONE BOARD</div><h2>Holiday Challenge</h2><p>Train your way. Earn points from approved activities. Build the team total together.</p></div>${isCoach()&&missing.length?`<button class="btn redbtn" data-action="holidaySetup" data-team="${attr(missing[0])}">+ Launch ${esc(teamName(missing[0]))}</button>`:''}</div>${items.length?items.map(c=>{
+      const score=holidayScore(c),own=holidayEntries(c).filter(e=>e.player_id===userId()),pending=own.filter(e=>e.status==='pending').reduce((n,e)=>n+(holidayCategory(e.category)?.points||0),0),week=holidayWeek(c);
+      return `<div class="holiday-challenge"><div class="card holiday-hero"><div class="row between wrap"><div><span class="eyebrow">${esc(teamName(c.team_scope))} · ${esc(fullDate(c.start_date))} to ${esc(fullDate(holidayEnd(c)))}</span><h3>${esc(c.title)}</h3><p class="subtle">Week ${week} of 4 · ${c.published?'Open to players':'Coach draft'} · Approved points only</p></div>${isCoach()?`<button class="btn lightbtn slim" data-action="holidaySetup" data-id="${attr(c.id)}">Edit / publish</button>`:c.active?`<button class="btn redbtn" data-action="holidayEntry" data-id="${attr(c.id)}">+ Log activity</button>`:''}</div>${!isCoach()?`<div class="holiday-my"><b>${fmt(score?.my_points||0)} approved points</b><span>${fmt(pending)} potential points pending approval</span></div>`:''}</div><div class="grid2">${holidayGoals(c,score)}${holidayLeaderboard(c,score)}</div>${isCoach()?holidayReviewQueue(c):`${holidayBingo(c)}${holidayPlayerEntries(c)}`}</div>`;
+    }).join(''):'<div class="card"><p class="subtle">A coach will publish the four-week Holiday Challenge here. JV and Varsity will have separate scoreboards.</p></div>'}</section>`;
+  }
+  function holidayDevelopmentPanel(){
+    const rows=records('holiday_entries').filter(e=>e.player_id===userId()).sort((a,b)=>String(b.activity_date).localeCompare(String(a.activity_date))).slice(0,5);
+    return rows.length?`<div class="card"><div class="row between wrap"><div><div class="section-heading">Holiday Challenge development</div><p class="subtle">Your workouts and reflections were recorded immediately. Coach review affects competition points only.</p></div><button class="btn ghost slim" data-action="go" data-page="challenges">Open challenge</button></div>${rows.map(e=>`<div class="note-row"><strong>${esc(e.title)}</strong> · ${esc(holidayCategory(e.category)?.label)}<p class="subtle">${esc(shortDate(e.activity_date))} · Challenge: ${esc(e.status)}</p></div>`).join('')}</div>`:'';
+  }
+  function holidayCoachDevelopmentPanel(){
+    const challenges=holidayVisible(),pending=challenges.reduce((n,c)=>n+holidayEntries(c).filter(e=>e.status==='pending').length,0);
+    return challenges.length?`<div class="card"><div class="row between wrap"><div><div class="section-heading">Holiday Challenge reviews</div><p class="subtle">Training and reflection records update immediately. Only coach-approved activities earn Challenge points.</p></div><button class="btn redbtn slim" data-action="go" data-page="challenges">Review ${pending} pending</button></div></div>`:'';
+  }
+  function holidayDevelopmentChoices(c){
+    const used=new Set(holidayEntries(c).filter(e=>e.player_id===userId()).map(e=>e.development_id));
+    const options=[];
+    for(const s of mine('training_sessions'))if(s.completion_status==='completed'&&s.session_date>=c.start_date&&s.session_date<=holidayEnd(c)&&!used.has(s.id)){
+      const plan=records('training_plans').find(p=>p.id===s.plan_id);
+      options.push({kind:'session',id:s.id,date:s.session_date,label:`Workout: ${plan?.title||'Training'} · ${shortDate(s.session_date)}`});
+    }
+    for(const r of mine('reflections')){
+      const date=new Date(r.created_at).toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'});
+      if(date>=c.start_date&&date<=holidayEnd(c)&&!used.has(r.id))options.push({kind:'reflection',id:r.id,date,label:`Reflection: ${r.prompt} · ${shortDate(date)}`});
+    }
+    return options;
+  }
+  function holidayModal(type,obj){
+    let heading='',body='',footer='';
+    if(type==='holidaySetup'&&isCoach()){
+      const chosen=obj?.team_scope||obj?.team||'varsity',team=chosen==='jv'?'jv':'varsity';
+      const count=records('profiles').filter(p=>p.role==='player'&&p.team_id===team).length;
+      const weekTargets=obj?.weekly_targets||Array(4).fill(50*count);
+      heading=obj?.id?'Edit Holiday Challenge':'Launch Holiday Challenge';
+      body=`<form id="modal-form" data-form="holidaySetup" class="stack"><p class="subtle">One four-week competition per team. The board accumulates; category point caps reset weekly.</p><div class="field"><label>Team</label>${obj?.id?`<input readonly value="${attr(teamName(team))}"/>`:`<select name="team_scope"><option value="${team}" selected>${esc(teamName(team))}</option></select>`}</div><div class="field"><label>Challenge title</label><input name="title" maxlength="120" required value="${attr(obj?.title||'Holiday Challenge')}"/></div><div class="field"><label>Start date (28 days total)</label><input name="start_date" type="date" required value="${attr(obj?.start_date||today())}" ${obj?.id&&holidayEntries(obj).length?'readonly':''}/></div><div class="form-grid">${weekTargets.map((g,i)=>`<div class="field"><label>Week ${i+1} team target</label><input name="target_${i+1}" type="number" min="0" max="50000" step="1" required value="${Number(g)||0}"/></div>`).join('')}</div><label class="choice"><input name="published" type="checkbox" ${obj?.published?'checked':''}/> Publish to players</label><label class="choice"><input name="active" type="checkbox" ${obj?.active!==false?'checked':''}/> Accept submissions</label></form>`;
+      footer=`<button class="btn redbtn" type="submit" form="modal-form">${obj?.id?'Save settings':'Create challenge'}</button>`;
+    }else if(type==='holidayEntry'&&state.role==='player'){
+      const c=obj,existing=holidayDevelopmentChoices(c);
+      heading='Log Holiday Challenge Activity';
+      body=`<form id="modal-form" data-form="holidayEntry" class="stack"><p class="subtle">Your activity is saved to Player Development immediately. Challenge points wait for coach approval. One continuous workout counts as one entry.</p><div class="field"><label>Category</label><select name="category">${HOLIDAY_CATEGORIES.map(k=>`<option value="${k.key}">${esc(k.label)} · ${k.points} points (max ${k.max}/week)</option>`).join('')}</select></div><div class="field"><label>Activity date</label><input name="activity_date" type="date" min="${attr(c.start_date)}" max="${attr(today()<holidayEnd(c)?today():holidayEnd(c))}" value="${attr(today()<c.start_date?c.start_date:today()>holidayEnd(c)?holidayEnd(c):today())}" required/></div><div class="field"><label>Activity title</label><input name="title" required maxlength="120" placeholder="Ball-handling workout, strength circuit, WNBA game study"/></div><div class="field"><label>What did you do and learn?</label><textarea name="description" required minlength="15" maxlength="2500" placeholder="Describe the workout and results, or observations from the game and how you will apply them."></textarea></div><div class="field"><label>Duration in minutes (optional)</label><input name="duration_minutes" type="number" min="0" max="1440" step="1"/></div><div class="field"><label>Evidence link (optional)</label><input name="evidence_url" type="url" maxlength="2000" placeholder="School OneDrive video, screenshot or other secure link"/></div>${existing.length?`<div class="field"><label>Already logged this in Development? (optional)</label><select name="source" data-change="holidaySource"><option value="">No, create a new Development record</option>${existing.map(x=>`<option value="${attr(x.kind+':'+x.id)}" data-date="${attr(x.date)}">${esc(x.label)}</option>`).join('')}</select><small>Choose an existing workout or reflection to avoid recording the same work twice. For skills/fitness/recovery use a workout; for film/reflection use a reflection.</small></div>`:''}<div class="field"><label>Optional image or short video evidence for a NEW physical workout</label><input name="evidence_file" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime,.mov"/><small>Photos up to 8 MB; videos up to 20 MB. Links are preferred for longer videos. Files remain private unless you choose to share later.</small></div></form>`;
+      footer='<button class="btn redbtn" type="submit" form="modal-form">Submit to Challenge</button>';
+    }else if(type==='holidayReview'&&isCoach()){
+      const e=obj;heading=`Review · ${playerName(e.player_id)}`;
+      const evidence=records('training_evidence').filter(x=>x.session_id===e.development_id);
+      body=`<form id="modal-form" data-form="holidayReview" class="stack"><p class="subtle">${esc(holidayCategory(e.category)?.label)} · ${esc(shortDate(e.activity_date))} · Week ${e.week_no}. Development is already saved.</p><h3>${esc(e.title)}</h3><p style="white-space:pre-wrap">${esc(e.description)}</p>${e.evidence_url&&safeHttpUrl(e.evidence_url)?`<a href="${attr(safeHttpUrl(e.evidence_url))}" target="_blank" rel="noopener noreferrer">Open linked evidence ↗</a>`:''}${evidence.map(x=>`<button type="button" class="btn lightbtn slim" data-action="openEvidence" data-id="${attr(x.id)}">Open uploaded file</button>`).join('')}<div class="field"><label>Decision</label><select name="decision"><option value="approved">Approve (+${holidayCategory(e.category)?.points||0} points)</option><option value="revision">Request revision</option><option value="declined">Decline points</option></select></div><div class="field"><label>Coaching note (required for revision or decline)</label><textarea name="note" maxlength="1000" placeholder="Explain what to improve or why the submission needs revision."></textarea></div></form>`;
+      footer='<button class="btn redbtn" type="submit" form="modal-form">Save review</button>';
+    }else if(type==='holidayRevise'&&state.role==='player'){
+      heading='Revise Challenge Entry';body=`<form id="modal-form" data-form="holidayRevise" class="stack"><p class="subtle">Your original Development record stays intact. Edit the Challenge explanation or evidence and resubmit for approval.</p><p><b>${esc(obj.title)}</b></p><p class="subtle">Coach feedback: ${esc(obj.coach_note)}</p><div class="field"><label>Activity description</label><textarea name="description" minlength="15" maxlength="2500" required>${esc(obj.description)}</textarea></div><div class="field"><label>Evidence link</label><input name="evidence_url" type="url" maxlength="2000" value="${attr(obj.evidence_url||'')}"/></div></form>`;
+      footer='<button class="btn redbtn" type="submit" form="modal-form">Resubmit for review</button>';
+    }else return '';
+    return `<div class="overlay" data-action="closeBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-label="${attr(heading)}"><div class="modal-header"><h2>${esc(heading)}</h2><button class="btn iconbtn lightbtn" type="button" data-action="closeModal" aria-label="Close">×</button></div><div class="modal-body">${body}</div><div class="modal-footer"><button type="button" class="btn ghost" data-action="closeModal">Cancel</button>${footer}</div></section></div>`;
+  }
+
+  function challengesPage(){const items=teamFilter(records('challenges')).filter(c=>(isStaff()||c.published)&& (isStaff()||challengeAllowsPlayer(c)));return `<div class="stack">${holidayChallengePanel()}${title('Challenges','Recurring team benchmarks and individual skill targets.',isCoach()?`<button class="btn redbtn" data-action="newChallenge">+ New challenge</button>`:'')}<div class="notices"><b>Shared development:</b> Team results, coaching observations, and next-practice emphasis are visible to players after the associated practice and challenge are published. Private evaluations remain in the Coaching Notebook.</div><div class="grid2">${items.map(c=>{const team=isTeamChallenge(c);const attempts=team?practiceChallengeResults(c).filter(r=>r.status==='completed'):records('challenge_results').filter(a=>a.challenge_id===c.id);const myAttempts=attempts.filter(a=>a.player_id===userId());return `<div class="card"><div class="row between"><span class="eyebrow">${esc(teamName(c.team_scope))} · ${team?'TEAM':'INDIVIDUAL'}</span>${pill(c.active?'Active':'Archived')}</div><h3 style="margin:12px 0">${esc(c.name)}</h3><p class="subtle">${esc(c.description)}</p><p class="subtle">${team?(c.recurrence==='every_practice'?'Automatically included every practice':'Coach selects practice when logging'):(c.assignment_mode==='selected'?'Assigned players':'All players on selected team')}</p><div class="divider"></div><p><strong>Target: ${numberFormat(c.target_value)} ${esc(c.metric_unit)}</strong>${c.time_limit_minutes?` · ${esc(c.time_limit_minutes)} min`:''}</p><p class="subtle">${team?benchmarkSummary(c):`${isStaff()?attempts.length:myAttempts.length} personal results recorded`}</p><div class="row wrap" style="margin-top:13px">${isCoach()?`<button class="btn ghost slim" data-action="editChallenge" data-id="${attr(c.id)}">Edit challenge</button>`:''}${team?`${isCoach()?`<button class="btn redbtn slim" data-action="recordTeamChallenge" data-id="${attr(c.id)}">Log / edit result</button>`:''}<button class="btn ghost slim" data-action="challengeResults" data-id="${attr(c.id)}">View progress</button>`:(!isStaff()||isCoach())?`<button class="btn redbtn slim" data-action="recordChallenge" data-id="${attr(c.id)}">Record attempt</button><button class="btn ghost slim" data-action="challengeResults" data-id="${attr(c.id)}">View progress</button>`:''}</div>${team?challengeTrend(c):''}</div>`}).join('')||'<div class="empty">No challenges available for this team.</div>'}</div></div>`}
   function notebookPage(){const notes=teamFilter(records('coaching_notes'));return `<div class="stack">${title('Private Coaching Notebook','Player observations, opponent scouting, and coaching reflections.',`<button class="btn redbtn" data-action="newNotebookNote">+ New note</button>`)}<div class="notices">Coach-only material. Players and program reviewers cannot open this page or retrieve these notes through the database.</div><div class="grid2">${notes.slice().sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).map(n=>`<div class="card"><span class="tagline">${esc(n.category.toUpperCase())} · ${esc(teamName(n.team_scope))}</span><h3 style="margin:10px 0">${esc(n.title)}</h3><p class="subtle">${esc(n.note)}</p>${n.player_id?`<p class="subtle">Player: ${esc(playerName(n.player_id))}</p>`:''}${n.opponent?`<p class="subtle">Opponent: ${esc(n.opponent)}</p>`:''}<button class="btn lightbtn slim" data-action="deleteNote" data-id="${attr(n.id)}">Remove note</button></div>`).join('')||'<div class="empty">No private coaching notes yet.</div>'}</div></div>`}
   function reviewerHome(){return `<div class="stack">${title('Program Overview','Read-only view for JV and Varsity program review.')}${hero(true)}<div class="grid4">${metric('Published practices',visiblePractices().filter(p=>p.published).length)}${metric('Published drills',visibleDrills().filter(d=>d.published).length)}${metric('Published challenges',teamFilter(records('challenges')).filter(c=>c.published).length)}${metric('Published resources',teamFilter(records('resources')).filter(r=>r.published).length)}</div><div class="card"><div class="section-heading">Upcoming published practices</div>${visiblePractices().filter(p=>p.published&&p.practice_date>=today()).map(p=>practiceItem(p)).join('')||'<div class="empty">No published practices yet.</div>'}</div></div>`}
   function reviewerPractices(){return `<div class="stack">${title('Practice Overview','Published JV and Varsity practices; reviewer access is read-only.')}<div class="card">${visiblePractices().filter(p=>p.published).map(p=>practiceItem(p)).join('')||'<div class="empty">No published practices.</div>'}</div></div>`}
   function settingsPage(){return `<div class="stack">${title('Program Settings','Season information and access configuration.')}<div class="grid2"><div class="card"><div class="section-heading">Program identity</div><div class="row start"><img src="${LOGO}" style="width:95px;height:95px;object-fit:contain" alt="SAS eagle"/><div><h3>SAS Puxi Girls Basketball</h3><p class="subtle">Junior Varsity + Varsity</p><p class="subtle">Season 2026–27</p><p class="subtle" style="margin-top:13px">Play hard. Play smart. Play together.</p></div></div></div><div class="card"><div class="section-heading">Account access</div><p class="subtle">${LIVE?'Signed in with Supabase Auth. Authorization is enforced by database-level Row Level Security.':'This is demo mode. Hub switching is for preview only and does not protect information. Do not use demo mode with real student records.'}</p><button class="btn ghost" style="margin-top:16px" data-action="signOut">${LIVE?'Sign out':'Exit demo'}</button>${!LIVE?`<button class="btn lightbtn" style="margin:16px 0 0 8px" data-action="resetDemo">Reset sample data</button>`:''}</div></div><div class="card"><div class="section-heading">Staff tools</div><p class="subtle">All coaches can work across JV and Varsity. Player evaluations and scouting are visible only to coaching staff.</p><div class="responsive-stack"><button class="btn ghost" data-action="go" data-page="notebook">Open private Coaching Notebook</button><button class="btn ghost" data-action="go" data-page="resources">Open Resource Library</button>${LIVE&&state.profile?.display_name==='Coach Stanley'?`<button class="btn redbtn" data-action="inviteStaff">Provision four beta staff</button>`:''}</div>${state.staffInviteResult?`<div class="notices" style="margin-top:12px"><p><strong>Staff setup results</strong></p><p>Temporary passwords are shown only in this session. Copy each one privately before leaving this page.</p>${state.staffInviteResult.map((x,i)=>`<div class="note-row"><strong>${esc(x.name)}</strong><p>${esc(x.status)}</p>${x.temporaryPassword?`<p style="word-break:break-all">Temporary password: <code>${esc(x.temporaryPassword)}</code></p><button class="btn lightbtn slim" data-action="copyStaffPassword" data-index="${i}">Copy temporary password</button>`:''}</div>`).join('')}</div>`:''}</div></div>`}
   function drillOptions(selected){return visibleDrills().map(d=>`<option value="${attr(d.id)}" ${d.id===selected?'selected':''}>${esc(d.name)}</option>`).join('')}
-  function modal(){const {type,obj}=state.modal;if(type==='freeThrowGroup')return freeThrowGroupModal(obj);if(type==='freeThrowCorrection')return freeThrowCorrectionModal(obj);let heading='',body='',footer='';if(['manageGameMedia','manageAssignmentMedia','reviewAssignmentEvidence'].includes(type))return v045Modal(type,obj);if(type==='newTournament'||type==='editTournament')return tournamentModal(obj);if(type==='tournamentResult')return tournamentResultModal(obj);if(['newTrainingPlan','logTraining','planHistory','requestFeedback','techniqueClip','workoutVideo','feedbackThread','startCoachingThread','playerPortfolio','newGame','editGame','gameStats','gameStatsView','addDrillToPractice'].includes(type))return v044Modal(type,obj);
+  function modal(){const {type,obj}=state.modal;if(type==='holidaySetup'||type==='holidayEntry'||type==='holidayReview'||type==='holidayRevise')return holidayModal(type,obj);if(type==='freeThrowGroup')return freeThrowGroupModal(obj);if(type==='freeThrowCorrection')return freeThrowCorrectionModal(obj);let heading='',body='',footer='';if(['manageGameMedia','manageAssignmentMedia','reviewAssignmentEvidence'].includes(type))return v045Modal(type,obj);if(type==='newTournament'||type==='editTournament')return tournamentModal(obj);if(type==='tournamentResult')return tournamentResultModal(obj);if(['newTrainingPlan','logTraining','planHistory','requestFeedback','techniqueClip','workoutVideo','feedbackThread','startCoachingThread','playerPortfolio','newGame','editGame','gameStats','gameStatsView','addDrillToPractice'].includes(type))return v044Modal(type,obj);
     if(type==='practicePlayerFeedbackEdit'&&isCoach()){
       const p=records('practices').find(x=>x.id===obj?.practiceId);
       const old=obj?.entry||null;
@@ -1010,6 +1147,21 @@
     if(action==='editFreeThrowResult'&&isCoach()){const result=records('free_throw_results').find(x=>x.id===el.dataset.id);if(result)openModal('freeThrowCorrection',result);return;}
     if(action==='closeBackdrop' && event.target!==el)return;
     // v0.4.5 media actions. Request access through authenticated private buckets.
+    if(action==='holidaySetup'&&isCoach()){
+      const c=records('holiday_challenges').find(x=>x.id===el.dataset.id);
+      openModal('holidaySetup',c||{team:el.dataset.team||state.teamView});return;
+    }
+    if(action==='holidayEntry'&&state.role==='player'){
+      const c=records('holiday_challenges').find(x=>x.id===el.dataset.id&&x.team_scope===state.profile?.team_id&&x.published&&x.active);
+      if(c){if(today()<c.start_date){notice('The challenge has not started yet.',true);return;}openModal('holidayEntry',c);}return;
+    }
+    if(action==='holidayReview'&&isCoach()){
+      const e=records('holiday_entries').find(x=>x.id===el.dataset.id);if(e)openModal('holidayReview',e);return;
+    }
+    if(action==='holidayRevise'&&state.role==='player'){
+      const e=records('holiday_entries').find(x=>x.id===el.dataset.id&&x.player_id===userId()&&x.status==='revision');if(e)openModal('holidayRevise',e);return;
+    }
+
     if(action==='newTournament'&&isCoach()){openModal('newTournament');return}
     if(action==='tournamentResult'&&isCoach()){const g=records('games').find(x=>x.id===el.dataset.id&&x.tournament_id);if(g)openModal('tournamentResult',g);return}
     if(action==='editTournament'&&isCoach()){const t=records('tournaments').find(x=>x.id===el.dataset.id);if(t)openModal('editTournament',t);return}
@@ -1310,6 +1462,11 @@
     if(event.target.hasAttribute('data-resource-search')){state.search=event.target.value;const pos=event.target.selectionStart;render();const target=ROOT.querySelector('[data-resource-search]');if(target){target.focus();target.setSelectionRange(pos,pos)}return;}
     if(event.target.id==='drill-search'){const s=event.target.value;state.search=s;const focus=event.target.selectionStart;render();const next=document.querySelector('#drill-search');if(next){next.focus();next.setSelectionRange(focus,focus)}}});
   document.addEventListener('change',async event=>{const el=event.target;
+    if(el.dataset.change==='holidaySource'){
+      const select=el,chosen=select.options[select.selectedIndex],dateField=select.form?.querySelector('[name="activity_date"]');
+      if(chosen?.dataset.date&&dateField)dateField.value=chosen.dataset.date;
+      return;
+    }
     if(el.dataset.change==='aggregateSharing'&&state.role==='player'){const enabled=el.checked;await perform(async()=>{await saveRow('profiles',{id:userId(),share_aggregate_stats:enabled},'update');state.profile={...state.profile,share_aggregate_stats:enabled}},enabled?'Aggregate stats sharing enabled':'Aggregate stats sharing disabled');return;}
     if(el.dataset.change==='planShareLevel'&&state.role==='player'){const plan=records('training_plans').find(x=>x.id===el.dataset.id&&x.player_id===userId());if(plan&&['private','progress','details'].includes(el.value))await perform(()=>saveRow('training_plans',{id:plan.id,team_share_level:el.value},'update'),'Workout sharing preference updated');return;}
     if(el.dataset.change==='freeThrowType'&&state.modal?.type==='freeThrowGroup'){updateFreeThrowParticipantOptions(el.form,state.modal.obj,el.value);return;}
@@ -1329,6 +1486,118 @@
   document.addEventListener('submit',async event=>{
     const form=event.target.closest('form[data-form]');if(!form)return;event.preventDefault();
     const f=Object.fromEntries(new FormData(form).entries());const type=form.dataset.form;
+    // Holiday Challenge is separate from recurring practice benchmarks.
+    if(type==='holidaySetup'&&isCoach()){
+      const previous=state.modal?.obj?.id?records('holiday_challenges').find(c=>c.id===state.modal.obj.id):null;
+      const team=previous?.team_scope||(f.team_scope==='jv'?'jv':'varsity');
+      const start=String(f.start_date||'');const title=String(f.title||'').trim();
+      const goals=[1,2,3,4].map(i=>Number(f['target_'+i]));
+      if(!/^\d{4}-\d\d-\d\d$/.test(start)||title.length<3||goals.some(n=>!Number.isInteger(n)||n<0||n>50000)){
+        notice('Enter a valid start date, title and four weekly team goals.',true);return;
+      }
+      if(previous&&holidayEntries(previous).length&&start!==previous.start_date){notice('The start date cannot change after activities are submitted.',true);return;}
+      if(!previous&&records('holiday_challenges').some(c=>c.team_scope===team&&c.start_date===start)){
+        notice('A challenge already exists for that team and start date.',true);return;
+      }
+      await perform(async()=>{
+        const row={title,start_date:start,weekly_targets:goals,published:Boolean(f.published),active:Boolean(f.active),updated_at:new Date().toISOString()};
+        if(previous)await saveRow('holiday_challenges',{id:previous.id,...row},'update');
+        else await saveRow('holiday_challenges',{id:id(),team_scope:team,created_by:userId(),...row});
+        state.modal=null;
+      },previous?'Holiday Challenge settings updated':'Holiday Challenge created');return;
+    }
+    if(type==='holidayEntry'&&state.role==='player'){
+      const c=state.modal?.obj;if(!c||c.team_scope!==state.profile?.team_id||!c.published||!c.active)return;
+      const category=String(f.category||''),cat=holidayCategory(category),date=String(f.activity_date||'');
+      const title=String(f.title||'').trim(),description=String(f.description||'').trim(),evidenceUrl=String(f.evidence_url||'').trim();
+      const duration=f.duration_minutes===''||f.duration_minutes==null?null:Number(f.duration_minutes);
+      const file=form.querySelector('[name="evidence_file"]')?.files?.[0]||null;
+      const [sourceKind,sourceId]=String(f.source||'').split(':');
+      if(!cat||title.length<3||title.length>120||description.length<15||description.length>2500||date<c.start_date||date>holidayEnd(c)||date>today()){
+        notice('Choose a valid category, date, title and meaningful description.',true);return;
+      }
+      if(duration!==null&&(!Number.isInteger(duration)||duration<0||duration>1440)){notice('Enter a valid workout duration.',true);return;}
+      if(evidenceUrl&&!safeHttpUrl(evidenceUrl)){notice('Use a valid http or https evidence link.',true);return;}
+      const expected=['skill','fitness','recovery'].includes(category)?'session':'reflection';
+      if(sourceId&&sourceKind!==expected){notice(`This category must link to a ${expected==='session'?'completed workout':'reflection'}.`,true);return;}
+      if(file){
+        if(expected!=='session'){notice('Use a secure evidence link for film study and written reflections.',true);return;}
+        const video=/\.(mp4|webm|mov)$/i.test(file.name),image=/\.(jpg|jpeg|png|webp)$/i.test(file.name);
+        if(!image&&!video){notice('Upload only a photo or short MP4, WebM or MOV video.',true);return;}
+        if(file.size<1||file.size>(video?20:8)*1048576){notice(`File must be below ${video?20:8} MB.`,true);return;}
+        if(!LIVE){notice('File uploads require the live app. Use an evidence link in demo mode.',true);return;}
+      }
+      let attachmentProblem='';
+      await perform(async()=>{
+        let entryId,sessionId=null;
+        if(LIVE){
+          const {data,error}=await supabase.rpc('submit_holiday_entry',{
+            p_challenge_id:c.id,p_category:category,p_activity_date:date,p_title:title,p_description:description,
+            p_evidence_url:evidenceUrl||null,p_duration_minutes:duration,
+            p_development_kind:sourceId?sourceKind:null,p_development_id:sourceId||null
+          });
+          if(error)throw error;entryId=data;
+          if(file){
+            const {data:found,error:lookupError}=await supabase.from('holiday_entries').select('development_id').eq('id',entryId).single();
+            if(lookupError)attachmentProblem='Activity saved, but could not attach your file: '+lookupError.message;
+            else sessionId=found.development_id;
+          }
+        }else{
+          const entryUuid=id();entryId=entryUuid;
+          let devId=sourceId||id();
+          if(!sourceId){
+            if(expected==='session'){
+              const planId=id();await saveRow('training_plans',{id:planId,player_id:userId(),title:`Holiday Challenge: ${cat.label}`,category:cat.label,description:'Holiday independent training',metric_unit:'sessions',target_value:1,direction:'higher',metric_type:'completion',weekly_commitment:null,start_date:c.start_date,team_share_level:'private',archived:false,created_at:new Date().toISOString()});
+              await saveRow('training_sessions',{id:devId,plan_id:planId,player_id:userId(),session_date:date,result_value:1,notes:title+': '+description,duration_minutes:duration,completion_status:'completed',team_share_level:'private',created_at:new Date().toISOString()});
+            }else await saveRow('reflections',{id:devId,player_id:userId(),prompt:'Holiday Challenge: '+cat.label,response:title+'\n\n'+description,created_at:new Date().toISOString()});
+          }
+          await saveRow('holiday_entries',{id:entryId,challenge_id:c.id,player_id:userId(),category,activity_date:date,week_no:Math.floor((Date.parse(date+'T12:00:00Z')-Date.parse(c.start_date+'T12:00:00Z'))/604800000)+1,title,description,evidence_url:evidenceUrl||null,duration_minutes:duration,development_kind:expected,development_id:devId,status:'pending',points_awarded:0,submitted_at:new Date().toISOString()});
+        }
+        if(file&&sessionId){
+          const mime=file.type||(/\.mov$/i.test(file.name)?'video/quicktime':'application/octet-stream');
+          const kind=mime.startsWith('image/')?'image':'video';
+          const path=`${userId()}/${id()}-${file.name.replace(/[^A-Za-z0-9._-]/g,'_').slice(-80)}`;
+          const {error:upErr}=await supabase.storage.from(EVIDENCE_BUCKET).upload(path,file,{contentType:mime,upsert:false});
+          if(upErr)attachmentProblem='Activity saved, but the optional attachment failed: '+upErr.message;
+          else {
+            try{await saveRow('training_evidence',{session_id:sessionId,player_id:userId(),evidence_type:'file',media_kind:kind,shared_with_team:false,storage_path:path,external_url:null,file_name:file.name,mime_type:mime});}
+            catch(err){await supabase.storage.from(EVIDENCE_BUCKET).remove([path]);attachmentProblem='Activity saved, but the optional attachment could not be recorded: '+err.message;}
+          }
+        }
+        state.modal=null;
+      },'Activity added to Development. Challenge points pending coach approval.');
+      if(attachmentProblem)notice(attachmentProblem,true);
+      return;
+    }
+    if(type==='holidayReview'&&isCoach()){
+      const entry=state.modal?.obj;if(!entry)return;
+      const decision=String(f.decision||''),note=String(f.note||'').trim();
+      if(!['approved','revision','declined'].includes(decision)||note.length>1000||
+         (decision!=='approved'&&note.length<4)){notice('Choose a review decision and explain revisions or declines.',true);return;}
+      await perform(async()=>{
+        if(LIVE){const {error}=await supabase.rpc('review_holiday_entry',{p_entry_id:entry.id,p_decision:decision,p_note:note});if(error)throw error;}
+        else{
+          const points=decision==='approved'?holidayCategory(entry.category)?.points||0:0;
+          if(decision==='approved'){
+            const already=holidayEntries(records('holiday_challenges').find(c=>c.id===entry.challenge_id)).filter(x=>x.id!==entry.id&&x.status==='approved'&&x.player_id===entry.player_id&&x.week_no===entry.week_no&&x.category===entry.category).length;
+            if(already>=holidayCategory(entry.category).max)throw Error('Player reached the weekly points cap for this category.');
+          }
+          await saveRow('holiday_entries',{id:entry.id,status:decision,points_awarded:points,coach_note:note,reviewed_by:userId(),reviewed_at:new Date().toISOString()},'update');
+        }
+        state.modal=null;
+      },decision==='approved'?'Points approved':decision==='revision'?'Revision requested':'Entry declined for Challenge points');return;
+    }
+    if(type==='holidayRevise'&&state.role==='player'){
+      const entry=state.modal?.obj;if(!entry||entry.player_id!==userId()||entry.status!=='revision')return;
+      const description=String(f.description||'').trim(),evidence=String(f.evidence_url||'').trim();
+      if(description.length<15||description.length>2500||evidence&&!safeHttpUrl(evidence)){notice('Enter a meaningful description and valid evidence link.',true);return;}
+      await perform(async()=>{
+        if(LIVE){const {error}=await supabase.rpc('revise_holiday_entry',{p_entry_id:entry.id,p_description:description,p_evidence_url:evidence||null});if(error)throw error;}
+        else await saveRow('holiday_entries',{id:entry.id,description,evidence_url:evidence||null,status:'pending',coach_note:'',points_awarded:0,reviewed_by:null,reviewed_at:null},'update');
+        state.modal=null;
+      },'Revised entry submitted for approval');return;
+    }
+
     // v0.4.5: use the same authenticated, private storage pattern as drill/evidence files.
     if(type==='gameMedia'&&isCoach()){
       const g=state.modal?.obj;if(!g)return;

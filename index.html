@@ -5,13 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#191b21" />
   <meta name="description" content="SAS Puxi Basketball coaching and player development hub" />
-  <title>SAS Basketball Hub v0.5.3.1</title>
+  <title>SAS Basketball Hub v0.5.4</title>
   <link rel="icon" href="public/assets/sas-eagle-red.png" />
-  <link rel="stylesheet" href="styles.css?v=053-coaching-conversations" />
+  <link rel="stylesheet" href="styles.css?v=054-holiday" />
+<style>
+.holiday-section{margin-bottom:22px;display:grid;gap:16px}
+.holiday-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 4px}
+.holiday-heading h2{font-size:clamp(25px,3vw,38px);margin:4px 0;font-weight:850;letter-spacing:-.04em}
+.holiday-heading p{color:#68717e;font-size:14px;line-height:1.5}
+.holiday-challenge{display:grid;gap:16px;margin-bottom:10px}
+.holiday-hero{border-top:4px solid #cb202b}
+.holiday-hero h3{font-size:26px;margin:8px 0}
+.holiday-my{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px}
+.holiday-my span{font-size:12px;color:#68717e}
+.holiday-progress{width:100%;height:9px;border-radius:99px;background:#eaebef;overflow:hidden;margin:8px 0 14px}
+.holiday-progress>div{height:100%;background:#c8202b;border-radius:99px}
+.holiday-weeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.holiday-weeks small{font-variant-numeric:tabular-nums;color:#69717c}
+.holiday-bingo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}
+.holiday-tile{min-height:102px;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;text-align:center;padding:10px 5px;border:1px solid #d9dce2;border-radius:12px;background:#fff}
+.holiday-tile strong{font-size:12px;line-height:1.35}
+.holiday-tile small{font-size:11px;color:#737b87}
+.holiday-tile-check{font-size:19px;color:#98a1ab}
+.holiday-tile.holiday-done{border:2px solid #c8202b;background:#fff3f4}
+.holiday-tile.holiday-done .holiday-tile-check{color:#c8202b}
+.holiday-rank{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eceef0}
+.holiday-rank span{font-weight:800;color:#828a95}
+.holiday-rank strong{min-width:0;overflow-wrap:anywhere;font-size:13px}
+.holiday-rank b{font-size:13px;white-space:nowrap}
+@media(max-width:650px){.holiday-weeks{grid-template-columns:1fr}.holiday-tile{min-height:90px}.holiday-tile strong{font-size:11px}}
+</style>
 </head>
 <body>
   <div id="app"></div>
   <script src="config.js"></script>
-  <script defer src="app.js?v=0531-media-egress-hotfix"></script>
+  <script defer src="app.js?v=054-holiday"></script>
 </body>
 </html>
